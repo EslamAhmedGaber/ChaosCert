@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite both the software and the article below."
+title: "ChaosCert: expected shortfall and value-at-risk from Wiener-Hermite chaos expansions, with error bounds"
+type: software
+version: 1.0.0
+license: MIT
+# TODO at first release: confirm repository-code after the first push and add
+# doi: <Zenodo DOI> and date-released after archiving on Zenodo (Software, MIT).
+repository-code: "https://github.com/EslamAhmedGaber/ChaosCert"
+authors:
+  - family-names: Ahmed
+    given-names: Eslam
+  - family-names: El-Beltagy
+    given-names: Mohamed A.
+preferred-citation:
+  type: article
+  title: "Analytically continued fractional Wiener–Hermite expansions for very-rough risk certificates"
+  doi: 10.1016/j.cnsns.2026.111045
+  journal: "Communications in Nonlinear Science and Numerical Simulation"
+  volume: 166
+  year: 2027
+  month: 3
+  start: "111045"
+  authors:
+    - family-names: Ahmed
+      given-names: Eslam
+    - family-names: El-Beltagy
+      given-names: Mohamed A.
+    - family-names: Elnady
+      given-names: Sroor M.
