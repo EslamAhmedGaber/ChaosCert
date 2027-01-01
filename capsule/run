@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Code Ocean master script: everything a reader should see goes to the results folder.
+# Environment step must run: pip install ".[test,examples]"
+set -euo pipefail
+here=$(cd "$(dirname "$0")/.." && pwd)
+out=${RESULTS:-$here/results}
+mkdir -p "$out"
+python -m pytest -q -p no:cacheprovider "$here/tests" | tee "$out/tests.txt"
+python "$here/validation/study_of_the_article.py" --every 20 | tee "$out/study_of_the_article.txt"
+python "$here/validation/several_inputs.py" --repeat 20 | tee "$out/several_inputs.txt"
+for f in "$here"/examples/0*.py; do python "$f" | tee "$out/$(basename "$f" .py).txt"; done
+chaoscert --A 0.055225 --sigma 1.9 --q 0.25 --H 0.1 --t 0.5 --json > "$out/record.json"
